@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عيادات د. محمود مجاهد | استشاري أمراض النساء والتوليد</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0E7C7B',
+              dark: '#095B5A',
+              light: '#149E9D',
+              soft: '#E6F4F3',
+            },
+            accent: {
+              DEFAULT: '#D9777F',
+              soft: '#FDF2F3',
+              dark: '#B85B63',
+            },
+            surface: '#F4F8F8',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dceeed 0%, #eef5f5 50%, #f9ecee 100%);
+      min-height: 100vh;
+    }
+
+    /* Hide scrollbar inside app frame for sleek mobile look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade {
+      animation: fadeInUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center sm:py-6 text-slate-800">
+
+  <!-- App Container (Sleek Mobile Frame on Desktop, Fullscreen on Mobile) -->
+  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[850px] bg-surface sm:rounded-[34px] shadow-2xl border-0 sm:border-[6px] sm:border-slate-900/90 flex flex-col overflow-hidden relative">
+
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur-md px-4 py-3 border-b border-teal-100/80 flex items-center justify-between shrink-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <!-- Custom Medical Logo SVG -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-md shadow-brand/20 shrink-0">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" fill-opacity="0.2"></path>
+            <path d="M12 7v6M9 10h6"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-[15px] font-extrabold text-slate-900">عيادات د. محمود مجاهد</h1>
+          <p class="text-[11px] font-semibold text-brand">استشاري أمراض النساء والتوليد</p>
+        </div>
+      </div>
+
+      <!-- Quick Emergency Button -->
+      <a href="tel:01284385099" class="flex items-center gap-1.5 bg-accent-soft hover:bg-rose-100 text-accent-dark border border-rose-200 px-3 py-1.5 rounded-full text-[11px] font-bold transition active:scale-95 shadow-sm">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+        </span>
+        طوارئ
+      </a>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar pb-24 px-4 pt-4">
+
+      <!-- ==================== TAB 1: HOME (الرئيسية) ==================== -->
+      <section id="tab-home" class="tab-panel animate-fade space-y-4">
+        
+        <!-- Hero Welcome Card -->
+        <div class="rounded-3xl bg-gradient-to-br from-brand to-[#0a6060] text-white p-5 relative overflow-hidden shadow-lg shadow-brand/20">
+          <div class="absolute -left-8 -bottom-10 w-36 h-36 rounded-full bg-white/10"></div>
+          <div class="absolute left-12 -top-10 w-24 h-24 rounded-full bg-teal-300/10"></div>
+          <div class="relative z-10">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-[11px] font-semibold px-3 py-1 rounded-full mb-2">
+              <i class="fa-solid fa-stethoscope ml-1"></i> رعاية متكاملة لصحة المرأة
+            </span>
+            <h2 class="text-xl font-extrabold leading-snug mb-1">د. محمود مجاهد</h2>
+            <p class="text-[12px] text-teal-50 leading-relaxed mb-4">
+              استشاري أمراض النساء والتوليد • تأخر الإنجاب • المناظير الجراحية • متابعة الحمل عالي الخطورة • جراحات قاع الحوض
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchTab('book')" class="bg-white text-brand font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:bg-teal-50 transition active:scale-95 flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar-check"></i> احجزي موعدك الآن
+              </button>
+              <a href="tel:01271093111" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl backdrop-blur-sm transition active:scale-95 flex items-center gap-1.5 border border-white/20">
+                <i class="fa-solid fa-phone"></i> 01271093111
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branch Selector -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <h3 class="text-sm font-extrabold text-slate-800">اختاري الفرع الأقرب لكِ</h3>
+            <span class="text-[11px] font-semibold text-brand bg-brand-soft px-2.5 py-0.5 rounded-full">فرعان لخدمتك</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            <!-- Obour Branch Card -->
+            <div id="home-branch-obour" onclick="selectActiveBranch('obour')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-brand shadow-sm transition hover:shadow-md">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-extrabold text-sm text-slate-900">فرع العبور</h4>
+                      <span class="text-[10px] font-bold bg-brand-soft text-brand px-2 py-0.5 rounded-full">مُختار</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">مول دار مصر الترفيهي، بجوار بوابة 3</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-600"><i class="fa-regular fa-clock text-brand ml-1"></i> مساءً يومياً ما عدا الجمعة</span>
+                <button onclick="event.stopPropagation(); bookAtBranch('obour')" class="text-[11px] font-bold text-white bg-brand px-3 py-1.5 rounded-lg hover:bg-brand-dark transition">احجزي هنا</button>
+              </div>
+            </div>
+
+            <!-- Khosous Branch Card -->
+            <div id="home-branch-khosous" onclick="selectActiveBranch('khosous')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-transparent shadow-sm transition hover:shadow-md">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-extrabold text-sm text-slate-900">فرع الخصوص</h4>
+                      <span class="hidden text-[10px] font-bold bg-brand-soft text-brand px-2 py-0.5 rounded-full" id="khosous-active-badge">مُختار</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">الشارع العمومي، أمام هايبر ماركت آل بحر، بجوار البنزينة</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-600"><i class="fa-regular fa-clock text-accent ml-1"></i> 3 أيام أسبوعياً (1:00 م - 5:00 م)</span>
+                <button onclick="event.stopPropagation(); bookAtBranch('khosous')" class="text-[11px] font-bold text-brand bg-brand-soft px-3 py-1.5 rounded-lg hover:bg-teal-100 transition">احجزي هنا</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Queue Tracker Preview Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <h3 class="text-sm font-extrabold text-slate-800">متابعة الدور المباشر <span class="text-[10px] font-medium text-slate-400">(معاينة)</span></h3>
+            </div>
+            <div class="flex bg-surface rounded-lg p-0.5 text-[10px] font-bold">
+              <button id="queue-btn-obour" onclick="switchQueueBranch('obour')" class="px-2.5 py-1 rounded-md bg-brand text-white transition">العبور</button>
+              <button id="queue-btn-khosous" onclick="switchQueueBranch('khosous')" class="px-2.5 py-1 rounded-md text-slate-500 transition">الخصوص</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-surface rounded-xl p-3">
+            <div>
+              <p class="text-[10px] text-slate-500 font-semibold">الكشف الحالي</p>
+              <p id="queue-current" class="text-2xl font-extrabold text-brand mt-0.5">14</p>
+            </div>
+            <div class="border-x border-slate-200/70">
+              <p class="text-[10px] text-slate-500 font-semibold">رقمك</p>
+              <p id="queue-yours" class="text-2xl font-extrabold text-slate-800 mt-0.5">17</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-500 font-semibold">المتبقي أمامك</p>
+              <p id="queue-remaining" class="text-2xl font-extrabold text-accent mt-0.5">3</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2.5 text-center">
+            <i class="fa-regular fa-bell text-brand ml-1"></i> سيصلك إشعار قبل دخولك بحالتين لتقليل وقت الانتظار بالعيادة.
+          </p>
+        </div>
+
+        <!-- Clinic Capabilities Banner -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">إمكانيات العيادة <span class="text-brand text-xs">(One-Stop Clinic)</span></h3>
+            <i class="fa-solid fa-wand-magic-sparkles text-brand"></i>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-brand-soft/60">
+              <div class="w-9 h-9 rounded-xl bg-white text-brand flex items-center justify-center shrink-0 shadow-sm">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-800">سونار ودوبلر ملون Mindray DC-30</h4>
+                <p class="text-[11px] text-slate-600">دقة عالية في متابعة نمو الجنين، وتدفق الدم، والفحص النسائي.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-accent-soft/70">
+              <div class="w-9 h-9 rounded-xl bg-white text-accent flex items-center justify-center shrink-0 shadow-sm">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-800">جهاز تخطيط نبض الجنين (CTG)</h4>
+                <p class="text-[11px] text-slate-600">للاطمئنان الكامل على نبض الجنين وحركته وانقباضات الرحم.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Contact Buttons -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="tel:01271093111" class="bg-brand text-white rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold shadow-sm hover:bg-brand-dark transition active:scale-95">
+            <i class="fa-solid fa-phone-volume"></i> اتصال للحجز
+          </a>
+          <a href="tel:01284385099" class="bg-accent text-white rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold shadow-sm hover:bg-accent-dark transition active:scale-95">
+            <i class="fa-solid fa-triangle-exclamation"></i> طوارئ 01284385099
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: BOOKING (حجز موعد) ==================== -->
+      <section id="tab-book" class="tab-panel hidden animate-fade space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">حجز كشف أو استشارة</h2>
+            <p class="text-xs text-slate-500">خطوات سريعة لتأكيد موعدك في العيادة</p>
+          </div>
+          <button onclick="toggleMyBookings()" class="text-[11px] font-bold text-brand bg-brand-soft px-3 py-1.5 rounded-full flex items-center gap-1">
+            <i class="fa-solid fa-clock-rotate-left"></i> حجوزاتي (<span id="bookings-count">0</span>)
+          </button>
+        </div>
+
+        <!-- My Bookings Drawer -->
+        <div id="my-bookings-panel" class="hidden bg-white rounded-2xl p-4 border border-teal-100 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800">سجل حجوزاتك السابقة</h3>
+            <button onclick="toggleMyBookings()" class="text-xs text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div id="my-bookings-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Booking Form Card -->
+        <form id="booking-form" onsubmit="submitBooking(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-4">
+          
+          <!-- Step 1: Branch -->
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-2">1. اختاري الفرع</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="book-branch-obour" onclick="setBookingBranch('obour')" class="p-3 rounded-xl border-2 border-brand bg-brand-soft text-brand text-xs font-bold text-center transition">
+                <i class="fa-solid fa-hospital mb-1 block text-base"></i> فرع العبور
+              </button>
+              <button type="button" id="book-branch-khosous" onclick="setBookingBranch('khosous')" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition">
+                <i class="fa-solid fa-hospital mb-1 block text-base"></i> فرع الخصوص
+              </button>
+            </div>
+            <p id="booking-branch-info" class="text-[11px] text-slate-500 mt-1.5 bg-surface p-2 rounded-lg">
+              <i class="fa-solid fa-location-dot text-brand ml-1"></i> مول دار مصر الترفيهي، بجوار بوابة 3 • مساءً ما عدا الجمعة.
+            </p>
+          </div>
+
+          <!-- Step 2: Visit Type -->
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-2">2. نوع الزيارة</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="visitType" value="كشف جديد" checked class="peer sr-only" onchange="toggleFollowupDate(false)" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand text-xs font-bold text-center transition">كشف جديد</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="visitType" value="استشارة" class="peer sr-only" onchange="toggleFollowupDate(true)" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand text-xs font-bold text-center transition">استشارة</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="visitType" value="متابعة حمل وسونار / دوبلر" class="peer sr-only" onchange="toggleFollowupDate(false)" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand text-xs font-bold text-center transition">متابعة حمل وسونار</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="visitType" value="فحص CTG" class="peer sr-only" onchange="toggleFollowupDate(false)" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand text-xs font-bold text-center transition">فحص CTG</div>
+              </label>
+            </div>
+
+            <!-- Optional Follow-up Date -->
+            <div id="followup-date-wrap" class="hidden mt-2.5">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">تاريخ آخر كشف (اختياري للاستشارة)</label>
+              <input type="date" id="lastVisitDate" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand" />
+            </div>
+          </div>
+
+          <!-- Step 3: Day & Time -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">3. اليوم</label>
+              <select id="bookingDay" class="w-full rounded-xl border border-slate-200 bg-surface px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">الفترة / الوقت</label>
+              <select id="bookingTime" class="w-full rounded-xl border border-slate-200 bg-surface px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-brand"></select>
+            </div>
+          </div>
+
+          <!-- Step 4: Patient Details -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-extrabold text-slate-800">4. بيانات المريضة</label>
+            <input type="text" id="patientName" required placeholder="الاسم بالكامل" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-brand" />
+            <input type="tel" id="patientPhone" required placeholder="رقم الموبايل (مثال: 010xxxxxxxx)" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs focus:outline-none focus:border-brand" />
+            <textarea id="patientNotes" rows="2" placeholder="ملاحظات اختيارية (سبب الزيارة، شهر الحمل...)" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs focus:outline-none focus:border-brand"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-extrabold text-sm py-3 rounded-2xl shadow-md shadow-brand/20 transition active:scale-[0.98]">
+            تأكيد طلب الحجز
+          </button>
+        </form>
+
+        <!-- Booking Confirmation Card (Shown after submit) -->
+        <div id="booking-confirmation" class="hidden bg-white rounded-3xl p-5 border-2 border-emerald-500/30 shadow-md text-center space-y-3 animate-fade">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">تم تسجيل طلب الحجز بنجاح!</h3>
+            <p class="text-xs text-slate-500 mt-1">كود الحجز الخاص بكِ: <span id="conf-code" class="font-extrabold text-brand bg-brand-soft px-2 py-0.5 rounded">#MM-204</span></p>
+          </div>
+          <div id="conf-details" class="bg-surface rounded-2xl p-3 text-right text-xs space-y-1.5 text-slate-700"></div>
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <a id="conf-whatsapp" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> تأكيد عبر واتساب العيادة
+            </a>
+            <a href="tel:01271093111" class="w-full bg-brand-soft text-brand font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-phone"></i> اتصال سريع 01271093111
+            </a>
+            <button onclick="resetBookingForm()" class="text-xs font-semibold text-slate-500 hover:text-brand pt-1">حجز موعد آخر</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: NEWS & AWARENESS (الأخبار والتوعية) ==================== -->
+      <section id="tab-news" class="tab-panel hidden animate-fade space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">الأخبار والتوعية</h2>
+          <p class="text-xs text-slate-500">تحديثات العيادة ومعلومات طبية موثوقة من د. محمود مجاهد</p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterNews('all', this)" class="news-pill shrink-0 bg-brand text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full transition">الكل</button>
+          <button onclick="filterNews('clinic', this)" class="news-pill shrink-0 bg-white text-slate-600 border border-slate-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full transition">أخبار العيادة</button>
+          <button onclick="filterNews('pregnancy', this)" class="news-pill shrink-0 bg-white text-slate-600 border border-slate-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full transition">متابعة الحمل</button>
+          <button onclick="filterNews('infertility', this)" class="news-pill shrink-0 bg-white text-slate-600 border border-slate-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full transition">تأخر الإنجاب</button>
+          <button onclick="filterNews('ultrasound', this)" class="news-pill shrink-0 bg-white text-slate-600 border border-slate-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full transition">سونار ودوبلر</button>
+        </div>
+
+        <!-- News List Container -->
+        <div id="news-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 4: PREGNANCY CALCULATOR (حاسبة الحمل) ==================== -->
+      <section id="tab-pregnancy" class="tab-panel hidden animate-fade space-y-4">
+        <div class="rounded-3xl bg-gradient-to-br from-accent to-[#c45c66] text-white p-5 shadow-md">
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-baby"></i> حاسبة الحمل
+          </h2>
+          <p class="text-xs text-rose-50 mt-1">أدخلي أول يوم في آخر دورة شهرية لمعرفة الأسبوع الحالي وموعد الولادة المتوقع.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <label class="block text-xs font-extrabold text-slate-800">تاريخ أول يوم في آخر دورة شهرية</label>
+          <input type="date" id="lmp-date" class="w-full rounded-xl border border-slate-200 bg-surface px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-accent" />
+          <button onclick="calculatePregnancy()" class="w-full bg-accent hover:bg-accent-dark text-white font-extrabold text-sm py-3 rounded-2xl shadow-sm transition active:scale-[0.98]">
+            احسبي الآن
+          </button>
+        </div>
+
+        <!-- Pregnancy Result -->
+        <div id="pregnancy-result" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-rose-100 space-y-4 animate-fade">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="bg-accent-soft rounded-2xl p-3">
+              <p class="text-[11px] font-bold text-accent-dark">عمر الحمل الحالي</p>
+              <p id="preg-weeks" class="text-xl font-extrabold text-slate-900 mt-1">--</p>
+            </div>
+            <div class="bg-brand-soft rounded-2xl p-3">
+              <p class="text-[11px] font-bold text-brand">موعد الولادة المتوقع</p>
+              <p id="preg-due" class="text-sm font-extrabold text-slate-900 mt-2">--</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1.5">
+              <span id="preg-trimester">الثلث الأول</span>
+              <span id="preg-percent">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="preg-bar" class="h-full bg-gradient-to-l from-brand to-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Tailored Tip -->
+          <div class="bg-surface rounded-2xl p-3.5 border border-slate-100">
+            <h4 class="text-xs font-extrabold text-brand mb-1"><i class="fa-solid fa-lightbulb ml-1"></i> نصيحة د. محمود لهذه المرحلة:</h4>
+            <p id="preg-tip" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: BRANCHES & CONTACT (الفروع) ==================== -->
+      <section id="tab-branches" class="tab-panel hidden animate-fade space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">الفروع والتواصل</h2>
+          <p class="text-xs text-slate-500">يسعدنا استقبالكم في فرعي العبور والخصوص</p>
+        </div>
+
+        <!-- Obour Detailed Card -->
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-teal-100 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-brand-soft text-brand flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-hospital"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">فرع العبور</h3>
+              <span class="text-[11px] font-semibold text-brand">بالحجز المسبق</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-1.5 bg-surface p-3 rounded-2xl">
+            <p><i class="fa-solid fa-location-dot text-brand ml-1.5"></i> <strong>العنوان:</strong> مول دار مصر الترفيهي، بجوار بوابة 3، مدينة العبور.</p>
+            <p><i class="fa-regular fa-clock text-brand ml-1.5"></i> <strong>المواعيد:</strong> مساءً يومياً ما عدا الجمعة (بالحجز المسبق).</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=مول+دار+مصر+الترفيهي+العبور" target="_blank" class="bg-brand-soft text-brand font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-teal-100 transition">
+              <i class="fa-solid fa-map-location-dot"></i> فتح الخريطة
+            </a>
+            <button onclick="bookAtBranch('obour')" class="bg-brand text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-brand-dark transition">
+              <i class="fa-regular fa-calendar-check"></i> حجز بالعبور
+            </button>
+          </div>
+        </div>
+
+        <!-- Khosous Detailed Card -->
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-rose-100 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-hospital"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">فرع الخصوص</h3>
+              <span class="text-[11px] font-semibold text-accent-dark">3 أيام أسبوعياً</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-1.5 bg-surface p-3 rounded-2xl">
+            <p><i class="fa-solid fa-location-dot text-accent ml-1.5"></i> <strong>العنوان:</strong> الشارع العمومي، أمام هايبر ماركت آل بحر، بجوار البنزينة، الخصوص.</p>
+            <p><i class="fa-regular fa-clock text-accent ml-1.5"></i> <strong>المواعيد:</strong> 3 أيام أسبوعياً من 1:00 م إلى 5:00 م.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=الشارع+العمومي+هايبر+ماركت+ال+بحر+الخصوص" target="_blank" class="bg-accent-soft text-accent-dark font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-rose-100 transition">
+              <i class="fa-solid fa-map-location-dot"></i> فتح الخريطة
+            </a>
+            <button onclick="bookAtBranch('khosous')" class="bg-accent text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-accent-dark transition">
+              <i class="fa-regular fa-calendar-check"></i> حجز بالخصوص
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Booking & Emergency Card -->
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-800">أرقام التواصل المباشر</h3>
+          <a href="tel:01271093111" class="flex items-center justify-between p-3 rounded-2xl bg-brand-soft hover:bg-teal-100 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brand text-lg"></i>
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">رقم الحجز والاستفسار</p>
+                <p class="text-sm font-extrabold text-brand" dir="ltr">01271093111</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold bg-white text-brand px-2.5 py-1 rounded-full">اتصال</span>
+          </a>
+          <a href="tel:01284385099" class="flex items-center justify-between p-3 rounded-2xl bg-accent-soft hover:bg-rose-100 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-truck-medical text-accent text-lg"></i>
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">خط الطوارئ (للحالات العاجلة فقط)</p>
+                <p class="text-sm font-extrabold text-accent-dark" dir="ltr">01284385099</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold bg-white text-accent-dark px-2.5 py-1 rounded-full">طوارئ</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 flex items-center justify-around shrink-0 z-20">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 text-brand font-bold text-[10px] w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-house text-base"></i>
+        <span>الرئيسية</span>
+      </button>
+      <button onclick="switchTab('book')" data-tab="book" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold text-[10px] w-16 py-1 rounded-xl transition">
+        <i class="fa-regular fa-calendar-check text-base"></i>
+        <span>حجز موعد</span>
+      </button>
+      <button onclick="switchTab('news')" data-tab="news" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold text-[10px] w-16 py-1 rounded-xl transition">
+        <i class="fa-regular fa-newspaper text-base"></i>
+        <span>التوعية</span>
+      </button>
+      <button onclick="switchTab('pregnancy')" data-tab="pregnancy" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold text-[10px] w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-baby text-base"></i>
+        <span>حاسبة الحمل</span>
+      </button>
+      <button onclick="switchTab('branches')" data-tab="branches" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold text-[10px] w-16 py-1 rounded-xl transition">
+        <i class="fa-solid fa-map-location-dot text-base"></i>
+        <span>الفروع</span>
+      </button>
+    </nav>
+
+    <!-- News Article Modal -->
+    <div id="news-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-3 animate-fade">
+        <div class="flex items-start justify-between gap-2">
+          <span id="modal-category" class="text-[10px] font-bold bg-brand-soft text-brand px-2.5 py-1 rounded-full"></span>
+          <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-surface text-slate-500 flex items-center justify-center hover:bg-slate-200">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <h3 id="modal-title" class="text-base font-extrabold text-slate-900 leading-snug"></h3>
+        <p id="modal-body" class="text-xs text-slate-600 leading-relaxed"></p>
+        <div class="pt-2 flex gap-2">
+          <button onclick="closeNewsModal(); switchTab('book');" class="flex-1 bg-brand text-white text-xs font-bold py-2.5 rounded-xl">احجزي استشارة</button>
+          <button onclick="closeNewsModal()" class="px-4 bg-surface text-slate-600 text-xs font-bold py-2.5 rounded-xl">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- App Logic -->
+  <script>
+    const BRANCHES = {
+      obour: {
+        name: 'فرع العبور',
+        address: 'مول دار مصر الترفيهي، بجوار بوابة 3',
+        hours: 'مساءً يومياً ما عدا الجمعة (بالحجز المسبق)',
+        days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+        times: ['6:00 مساءً', '7:00 مساءً', '8:00 مساءً', '9:00 مساءً', '10:00 مساءً'],
+        queue: { current: 14, yours: 17 }
+      },
+      khosous: {
+        name: 'فرع الخصوص',
+        address: 'الشارع العمومي، أمام هايبر ماركت آل بحر، بجوار البنزينة',
+        hours: '3 أيام أسبوعياً من 1:00 م إلى 5:00 م',
+        days: ['السبت', 'الاثنين', 'الأربعاء'],
+        times: ['1:00 ظهراً', '2:00 ظهراً', '3:00 عصراً', '4:00 عصراً'],
+        queue: { current: 8, yours: 10 }
+      }
+    };
+
+    const NEWS_ITEMS = [
+      {
+        id: 1,
+        category: 'clinic',
+        label: 'أخبار العيادة',
+        title: 'مواعيد العمل الرسمية لفرعي العبور والخصوص',
+        summary: 'فرع العبور يعمل مساءً يومياً ما عدا الجمعة بالحجز المسبق، وفرع الخصوص 3 أيام أسبوعياً من 1:00 م إلى 5:00 م.',
+        body: 'نرحب بكم في عيادات د. محمود مجاهد:\n• فرع العبور: مول دار مصر الترفيهي، بجوار بوابة 3 (مساءً يومياً ما عدا الجمعة).\n• فرع الخصوص: الشارع العمومي أمام هايبر ماركت آل بحر بجوار البنزينة (3 أيام أسبوعياً من 1:00 م إلى 5:00 م).\nللحجز والاستفسار: 01271093111.'
+      },
+      {
+        id: 2,
+        category: 'ultrasound',
+        label: 'سونار ودوبلر',
+        title: 'متى نحتاج لفحص الدوبلر الملون أثناء الحمل؟',
+        summary: 'دور جهاز Mindray DC-30 في الاطمئنان على تدفق الدم للمشيمة والجنين بدقة عالية.',
+        body: 'يُعد الدوبلر الملون من أهم الفحوصات في حالات متابعة الحمل عالي الخطورة، أو عند الاشتباه في ضعف نمو الجنين، أو ارتفاع ضغط الدم لدى الأم. يتميز جهاز Mindray DC-30 المتوفر بالعيادة بدقة عالية في تقييم تدفق الدم بالحبل السري والشريان الرحمي مما يساعد على اتخاذ القرار الطبي السليم في الوقت المناسب.'
+      },
+      {
+        id: 3,
+        category: 'pregnancy',
+        label: 'متابعة الحمل',
+        title: 'أهمية جهاز تخطيط نبض الجنين (CTG) في الثلث الأخير',
+        summary: 'فحص بسيط وغير مؤلم للاطمئنان على صحة الجنين واستجابته للحركة.',
+        body: 'يساعد جهاز الـ CTG في الشهور الأخيرة من الحمل على تسجيل نبض الجنين بالتزامن مع حركة الرحم والانقباضات. يُنصح به خاصة عند ملاحظة قلة حركة الجنين أو كإجراء اطمئنان روتيني قرب موعد الولادة.'
+      },
+      {
+        id: 4,
+        category: 'infertility',
+        label: 'تأخر الإنجاب',
+        title: 'خطوات التشخيص السليم لحالات تأخر الإنجاب',
+        summary: 'التقييم العلمي المنظم للزوجين يوفر الكثير من الوقت والجهد ويزيد فرص النجاح.',
+        body: 'يبدأ تقييم تأخر الإنجاب بأخذ التاريخ الطبي الدقيق، ثم إجراء التحاليل الهرمونية الأساسية، ومتابعة التبويض بالسونار، والتأكد من سلامة الأنابيب والرحم. د. محمود مجاهد يضع خطة علاجية مخصصة لكل حالة سواء دوائية أو باستخدام المناظير الجراحية الدقيقة.'
+      }
+    ];
+
+    let activeBookingBranch = 'obour';
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-slate-400', 'font-semibold');
+          btn.classList.add('text-brand', 'font-bold');
+        } else {
+          btn.classList.add('text-slate-400', 'font-semibold');
+          btn.classList.remove('text-brand', 'font-bold');
+        }
+      });
+
+      document.getElementById('app-content').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectActiveBranch(branchKey) {
+      const obourCard = document.getElementById('home-branch-obour');
+      const khosousCard = document.getElementById('home-branch-khosous');
+      const khosousBadge = document.getElementById('khosous-active-badge');
+      const obourBadge = obourCard.querySelector('span.rounded-full');
+
+      if (branchKey === 'obour') {
+        obourCard.classList.replace('border-transparent', 'border-brand');
+        khosousCard.classList.replace('border-brand', 'border-transparent');
+        obourBadge.classList.remove('hidden');
+        khosousBadge.classList.add('hidden');
+      } else {
+        khosousCard.classList.replace('border-transparent', 'border-brand');
+        obourCard.classList.replace('border-brand', 'border-transparent');
+        khosousBadge.classList.remove('hidden');
+        obourBadge.classList.add('hidden');
+      }
+      switchQueueBranch(branchKey);
+    }
+
+    function switchQueueBranch(branchKey) {
+      const data = BRANCHES[branchKey].queue;
+      document.getElementById('queue-current').textContent = data.current;
+      document.getElementById('queue-yours').textContent = data.yours;
+      document.getElementById('queue-remaining').textContent = Math.max(0, data.yours - data.current);
+
+      const obourBtn = document.getElementById('queue-btn-obour');
+      const khosousBtn = document.getElementById('queue-btn-khosous');
+      if (branchKey === 'obour') {
+        obourBtn.className = 'px-2.5 py-1 rounded-md bg-brand text-white transition';
+        khosousBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 transition';
+      } else {
+        khosousBtn.className = 'px-2.5 py-1 rounded-md bg-brand text-white transition';
+        obourBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 transition';
+      }
+    }
+
+    function bookAtBranch(branchKey) {
+      setBookingBranch(branchKey);
+      switchTab('book');
+    }
+
+    function setBookingBranch(branchKey) {
+      activeBookingBranch = branchKey;
+      const b = BRANCHES[branchKey];
+
+      const obourBtn = document.getElementById('book-branch-obour');
+      const khosousBtn = document.getElementById('book-branch-khosous');
+      if (branchKey === 'obour') {
+        obourBtn.className = 'p-3 rounded-xl border-2 border-brand bg-brand-soft text-brand text-xs font-bold text-center transition';
+        khosousBtn.className = 'p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition';
+      } else {
+        khosousBtn.className = 'p-3 rounded-xl border-2 border-brand bg-brand-soft text-brand text-xs font-bold text-center transition';
+        obourBtn.className = 'p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition';
+      }
+
+      document.getElementById('booking-branch-info').innerHTML =
+        `<i class="fa-solid fa-location-dot text-brand ml-1"></i> ${b.address} • ${b.hours}.`;
+
+      const daySelect = document.getElementById('bookingDay');
+      const timeSelect = document.getElementById('bookingTime');
+      daySelect.innerHTML = b.days.map(d => `<option value="${d}">${d}</option>`).join('');
+      timeSelect.innerHTML = b.times.map(t => `<option value="${t}">${t}</option>`).join('');
+    }
+
+    function toggleFollowupDate(show) {
+      document.getElementById('followup-date-wrap').classList.toggle('hidden', !show);
+    }
+
+    function getSavedBookings() {
+      try {
+        return JSON.parse(localStorage.getItem('mm_clinic_bookings') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function updateBookingsUI() {
+      const list = getSavedBookings();
+      document.getElementById('bookings-count').textContent = list.length;
+      const container = document.getElementById('my-bookings-list');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 text-center py-2">لا توجد حجوزات مسجلة بعد.</p>';
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="p-2.5 rounded-xl bg-surface border border-slate-100">
+          <div class="flex justify-between font-bold text-slate-800">
+            <span>${item.branchName} • ${item.visitType}</span>
+            <span class="text-brand">${item.code}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">${item.name} — ${item.day} الساعة ${item.time}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleMyBookings() {
+      updateBookingsUI();
+      document.getElementById('my-bookings-panel').classList.toggle('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const branch = BRANCHES[activeBookingBranch];
+      const visitType = document.querySelector('input[name="visitType"]:checked').value;
+      const day = document.getElementById('bookingDay').value;
+      const time = document.getElementById('bookingTime').value;
+      const name = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const notes = document.getElementById('patientNotes').value.trim();
+      const code = '#MM-' + Math.floor(100 + Math.random() * 899);
+
+      const booking = { code, branchName: branch.name, address: branch.address, visitType, day, time, name, phone, notes };
+      const all = getSavedBookings();
+      all.unshift(booking);
+      localStorage.setItem('mm_clinic_bookings', JSON.stringify(all));
+      updateBookingsUI();
+
+      document.getElementById('conf-code').textContent = code;
+      document.getElementById('conf-details').innerHTML = `
+        <p><strong>الفرع:</strong> ${branch.name}</p>
+        <p><strong>العنوان:</strong> ${branch.address}</p>
+        <p><strong>الخدمة:</strong> ${visitType}</p>
+        <p><strong>الموعد:</strong> ${day} - ${time}</p>
+        <p><strong>الاسم:</strong> ${name}</p>
+      `;
+
+      const waMsg = encodeURIComponent(
+        `مرحباً عيادات د. محمود مجاهد، أرغب في تأكيد الحجز:\nكود: ${code}\nالفرع: ${branch.name}\nالخدمة: ${visitType}\nالموعد: ${day} (${time})\nالاسم: ${name}\nالموبايل: ${phone}`
+      );
+      document.getElementById('conf-whatsapp').href = `https://wa.me/201271093111?text=${waMsg}`;
+
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      setBookingBranch(activeBookingBranch);
+    }
+
+    function renderNews(filter = 'all') {
+      const items = filter === 'all' ? NEWS_ITEMS : NEWS_ITEMS.filter(i => i.category === filter);
+      document.getElementById('news-list').innerHTML = items.map(item => `
+        <article onclick="openNewsModal(${item.id})" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-brand/40 transition active:scale-[0.99]">
+          <span class="inline-block text-[10px] font-bold bg-brand-soft text-brand px-2.5 py-0.5 rounded-full mb-2">${item.label}</span>
+          <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${item.title}</h3>
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">${item.summary}</p>
+          <div class="mt-2.5 text-[11px] font-bold text-brand flex items-center gap-1">
+            اقرئي المزيد <i class="fa-solid fa-arrow-left text-[10px]"></i>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll('.news-pill').forEach(p => {
+        p.className = 'news-pill shrink-0 bg-white text-slate-600 border border-slate-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full transition';
+      });
+      btn.className = 'news-pill shrink-0 bg-brand text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full transition';
+      renderNews(cat);
+    }
+
+    function openNewsModal(id) {
+      const item = NEWS_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modal-category').textContent = item.label;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').textContent = item.body;
+      document.getElementById('news-modal').classList.remove('hidden');
+    }
+
+    function closeNewsModal() {
+      document.getElementById('news-modal').classList.add('hidden');
+    }
+
+    function calculatePregnancy() {
+      const lmpVal = document.getElementById('lmp-date').value;
+      if (!lmpVal) return;
+
+      const lmp = new Date(lmpVal);
+      const today = new Date();
+      const diffDays = Math.floor((today - lmp) / (1000 * 60 * 60 * 24));
+      const resultBox = document.getElementById('pregnancy-result');
+
+      if (diffDays < 0 || diffDays > 300) {
+        document.getElementById('preg-weeks').textContent = 'تاريخ غير صالح';
+        document.getElementById('preg-due').textContent = '--';
+        document.getElementById('preg-tip').textContent = 'يرجى التأكد من إدخال أول يوم في آخر دورة شهرية بشكل صحيح.';
+        resultBox.classList.remove('hidden');
+        return;
+      }
+
+      const weeks = Math.floor(diffDays / 7);
+      const days = diffDays % 7;
+      const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
+      const percent = Math.min(100, Math.round((diffDays / 280) * 100));
+
+      let trimester = 'الثلث الأول (الشهور الأولى)';
+      let tip = 'احرصي على تناول حمض الفوليك بانتظام، وتجنب الإجهاد، مع عمل أول سونار للاطمئنان على وجود كيس الحمل ونبض الجنين.';
+      if (weeks >= 13 && weeks < 27) {
+        trimester = 'الثلث الثاني';
+        tip = 'مرحلة مثالية للاطمئنان على تفاصيل الجنين بالسونار ومتابعة الوزن والضغط وتحاليل الدم الدورية.';
+      } else if (weeks >= 27) {
+        trimester = 'الثلث الثالث (الأخير)';
+        tip = 'راجعي حركة الجنين يومياً، وقد نحتاج لإجراء فحص الدوبلر الملون أو تخطيط نبض الجنين (CTG) للاطمئنان الكامل قبل الولادة.';
+      }
+
+      document.getElementById('preg-weeks').textContent = `${weeks} أسبوع و ${days} يوم`;
+      document.getElementById('preg-due').textContent = dueDate.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('preg-trimester').textContent = trimester;
+      document.getElementById('preg-percent').textContent = percent + '%';
+      document.getElementById('preg-bar').style.width = percent + '%';
+      document.getElementById('preg-tip').textContent = tip;
+
+      resultBox.classList.remove('hidden');
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      setBookingBranch('obour');
+      renderNews('all');
+      updateBookingsUI();
+    });
+  </script>
+</body>
+</html>

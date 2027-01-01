@@ -1,115 +1,753 @@
-function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Bookings");
-  const action = e.parameter.action;
-  const branch = e.parameter.branch;
-  const date = e.parameter.date;
-  const data = sheet.getDataRange().getDisplayValues();
-
-  if (action === "getBooked") {
-    const booked = [];
-    for (let i = 1; i < data.length; i++) {
-      const rowBranch = String(data[i][2]).trim();
-      const rowDate = String(data[i][3]).trim();
-      const rowTime = String(data[i][4]).trim();
-      if (rowBranch === branch && rowDate === date && rowTime !== "") {
-        booked.push(rowTime);
-      }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيادات د. محمود مجاهد | استشاري أمراض النساء والتوليد</title>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="د. محمود مجاهد" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --danger: #e11d48;
+      --danger-light: #ffe4e6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
-    return ContentService.createTextOutput(JSON.stringify({ booked: booked }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
 
-  if (action === "getDayList") {
-    const items = [];
-    for (let i = 1; i < data.length; i++) {
-      const rowBranch = String(data[i][2]).trim();
-      const rowDate = String(data[i][3]).trim();
-      if (rowBranch === branch && rowDate === date && data[i][4] !== "") {
-        items.push({
-          queue: data[i][0],
-          name: data[i][1],
-          time: data[i][4],
-          phone: data[i][5]
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .header {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0; cursor: pointer; user-select: none;
+    }
+
+    .brand h1 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .brand p { font-size: 12px; color: var(--primary); font-weight: 600; }
+
+    .btn-emergency-top {
+      background: var(--danger-light); color: var(--danger);
+      border: 1px solid #fecdd3; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px; font-weight: 800; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      border: none; cursor: pointer; transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-calendar { background: #4f46e5; color: #fff; margin-top: 8px; font-size: 13px; padding: 10px; }
+    .btn-maps {
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      padding: 8px 12px; font-size: 12.5px; margin-top: 8px; border-radius: 10px;
+    }
+    .btn-outline { background: var(--primary-light); color: var(--primary-dark); padding: 6px 12px; font-size: 12px; width: auto; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggle-btn {
+      padding: 10px 8px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 13px; font-weight: 700; color: var(--text);
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .toggle-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .toggle-btn.active {
+      background: var(--primary-light); border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .toggle-btn.active small { color: var(--primary-dark); }
+
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .service-btn {
+      padding: 9px 8px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 12.5px; font-weight: 700; color: var(--text);
+      cursor: pointer; text-align: center;
+    }
+    .service-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 14px; background: #fff;
+    }
+
+    .note-box {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      font-size: 12px; padding: 8px 10px; border-radius: 10px; margin-bottom: 10px;
+    }
+
+    .slots-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 8px; max-height: 220px; overflow-y: auto; padding: 4px;
+    }
+
+    .slot-btn {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .slot-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .slot-btn.booked { background: #f1f5f9; color: #94a3b8; text-decoration: line-through; cursor: not-allowed; }
+
+    .booking-result {
+      display: none; margin-top: 12px; background: #f0fdfa;
+      border: 2px solid var(--primary); border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .queue-num { font-size: 38px; font-weight: 800; color: var(--primary-dark); margin: 4px 0; line-height: 1.1; }
+
+    .queue-box {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px;
+      padding: 14px; text-align: center;
+    }
+    .queue-box p { font-size: 13px; margin-bottom: 12px; font-weight: 600; }
+
+    .branch {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    }
+    .branch:last-child { margin-bottom: 0; }
+    .branch h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .branch p { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .branch-time { font-size: 12px; color: var(--primary-dark); font-weight: 600; }
+
+    .filter-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .news-list { display: flex; flex-direction: column; gap: 10px; }
+    .news-item {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-right: 4px solid var(--primary); border-radius: 12px; padding: 12px 14px;
+    }
+    .news-meta { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+    .news-badge { background: var(--primary-light); color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .news-date { color: var(--muted); font-weight: 600; }
+    .news-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .news-item p { font-size: 12.5px; color: var(--muted); }
+    .news-status { text-align: center; font-size: 13px; color: var(--muted); padding: 12px; }
+
+    .equip-item {
+      display: flex; gap: 12px; background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .equip-item:last-child { margin-bottom: 0; }
+    .equip-icon {
+      width: 40px; height: 40px; background: var(--primary-light); color: var(--primary);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .equip-item h4 { font-size: 13.5px; font-weight: 800; }
+    .equip-item p { font-size: 12px; color: var(--muted); }
+
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .social-btn {
+      padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      text-decoration: none; text-align: center; border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+    }
+
+    .calc-result {
+      display: none; margin-top: 12px; background: #f0fdfa;
+      border: 1px solid #99f6e4; border-radius: 12px; padding: 12px; font-size: 13px;
+    }
+
+    /* Admin Modal */
+    .admin-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+      z-index: 1000; align-items: center; justify-content: center; padding: 16px;
+    }
+    .admin-content {
+      background: #fff; border-radius: var(--radius); width: 100%; max-width: 460px;
+      max-height: 85vh; overflow-y: auto; padding: 18px;
+    }
+    .admin-row {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .admin-row-info { font-size: 12.5px; }
+    .admin-row-info strong { color: var(--primary-dark); }
+
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" onclick="openAdminModal()" title="لوحة الإدارة">🩺</div>
+        <div>
+          <h1>عيادات د. محمود مجاهد</h1>
+          <p>استشاري أمراض النساء والتوليد</p>
+        </div>
+      </div>
+      <a href="tel:01284385099" class="btn-emergency-top">🔴 طوارئ</a>
+    </header>
+
+    <!-- Smart Booking -->
+    <section class="card" id="bookingSection">
+      <div class="card-title">
+        <span>📅 احجزي موعدك (برقم دور تلقائي)</span>
+      </div>
+
+      <div class="form-group">
+        <label>اختاري الفرع:</label>
+        <div class="toggle-grid">
+          <button type="button" class="toggle-btn active" id="btnKhosous" onclick="selectBranch('الخصوص')">
+            📍 فرع الخصوص
+            <small>السبت/الاثنين/الأربعاء</small>
+          </button>
+          <button type="button" class="toggle-btn" id="btnObour" onclick="selectBranch('العبور')">
+            📍 فرع العبور
+            <small>يومياً عدا الجمعة</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="khosousNote" class="note-box">
+        📌 ملاحظة: مواعيد الحجز الإلكتروني لفرع الخصوص من 1:00 م إلى 5:00 م، وقد يمتد العمل أحياناً حتى 6 أو 7 مساءً حسب الإقبال.
+      </div>
+
+      <div class="form-group">
+        <label>نوع الخدمة المطلوبة:</label>
+        <div class="service-grid">
+          <button type="button" class="service-btn active" onclick="selectService('كشف', this)">🩺 كشف (شامل السونار)</button>
+          <button type="button" class="service-btn" onclick="selectService('استشارة', this)">📋 استشارة / إعادة</button>
+          <button type="button" class="service-btn" onclick="selectService('CTG', this)">💓 تخطيط نبض (CTG)</button>
+          <button type="button" class="service-btn" onclick="selectService('محلول', this)">💧 محلول / حقن</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bookDate">اختاري اليوم:</label>
+        <input type="date" id="bookDate" class="form-control" onchange="onBranchOrDateChange()" />
+      </div>
+
+      <div class="form-group">
+        <label>اختاري الوقت المتاح (كل 10 دقائق):</label>
+        <div id="slotsStatus" style="font-size:12px;color:var(--muted);">جاري التحقق من المواعيد...</div>
+        <div id="slotsGrid" class="slots-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="patientName">الاسم بالكامل:</label>
+        <input type="text" id="patientName" class="form-control" placeholder="اكتبي اسمك هنا" />
+      </div>
+
+      <div class="form-group">
+        <label for="patientPhone">رقم الموبايل (واتساب):</label>
+        <input type="tel" id="patientPhone" class="form-control" placeholder="01xxxxxxxxx" />
+      </div>
+
+      <button type="button" id="submitBookingBtn" class="btn btn-primary" onclick="submitBooking()">
+        ✅ تأكيد الحجز وإصدار رقم الدور
+      </button>
+
+      <div id="bookingResult" class="booking-result"></div>
+    </section>
+
+    <!-- Cancel / My Booking -->
+    <section class="card">
+      <div class="card-title"><span>❌ إلغاء أو مراجعة حجز</span></div>
+      <div style="display:flex; gap:8px;">
+        <input type="tel" id="cancelPhone" class="form-control" placeholder="اكتبي رقم الموبايل الذي حجزتِ به" />
+        <button type="button" class="btn btn-danger" style="width:auto; white-space:nowrap;" onclick="cancelBooking()">إلغاء</button>
+      </div>
+      <div id="cancelResult" style="margin-top:8px; font-size:12.5px; font-weight:700;"></div>
+    </section>
+
+    <!-- News & Awareness -->
+    <section class="card">
+      <div class="card-title">
+        <span>📢 أخبار وتوعية العيادة</span>
+        <button onclick="loadNews()" class="btn btn-outline" type="button">تحديث</button>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterNews('all', this)">الكل</button>
+        <button class="tab-btn" onclick="filterNews('تنبيه', this)">تنبيهات</button>
+        <button class="tab-btn" onclick="filterNews('توعية', this)">توعية طبية</button>
+      </div>
+      <div id="newsContainer" class="news-list">
+        <div class="news-status">جاري تحميل آخر الأخبار...</div>
+      </div>
+    </section>
+
+    <!-- Queue Inquiry -->
+    <section class="card">
+      <div class="card-title"><span>🟢 متابعة الدور الحالي</span></div>
+      <div class="queue-box">
+        <p>لمعرفة رقم الكشف الحالي بالعيادة وتقليل وقت الانتظار، تواصلي معنا عبر واتساب:</p>
+        <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/201271093111?text=السلام%20عليكم،%20عاوزة%20أستفسر%20عن%20رقم%20الدور%20الحالي%20في%20العيادة">
+          💬 اعرفي دورك عبر واتساب
+        </a>
+      </div>
+    </section>
+
+    <!-- Branches -->
+    <section class="card">
+      <div class="card-title"><span>📍 عناوين ومواعيد الفروع</span></div>
+
+      <div class="branch">
+        <h3>فرع الخصوص</h3>
+        <p>الشارع العمومي، أمام هايبر ماركت آل بحر، بجوار البنزينة</p>
+        <div class="branch-time">🕒 السبت، الاثنين، الأربعاء (1:00 م - 5:00 م، وقد يمتد لـ 6 أو 7 م)</div>
+        <a class="btn btn-maps" target="_blank" href="https://maps.app.goo.gl/HuhrC48AkqKgUhD66?g_st=ac">
+          🗺️ فتح الموقع على خرائط جوجل
+        </a>
+      </div>
+
+      <div class="branch">
+        <h3>فرع العبور</h3>
+        <p>مول دار مصر الترفيهي، بجوار بوابة ٣</p>
+        <div class="branch-time">🕒 يومياً عدا الجمعة (6:00 م - 10:00 م)</div>
+        <a class="btn btn-maps" target="_blank" href="https://maps.app.goo.gl/obEJuvuPdTaLcyMW8?g_st=ac">
+          🗺️ فتح الموقع على خرائط جوجل
+        </a>
+      </div>
+    </section>
+
+    <!-- Equipment & Social -->
+    <section class="card">
+      <div class="card-title"><span>✨ إمكانيات العيادة</span></div>
+      <div class="equip-item">
+        <div class="equip-icon">📊</div>
+        <div>
+          <h4>سونار ودوبلر ملون Mindray DC-30</h4>
+          <p>دقة عالية في متابعة نمو الجنين، وتدفق الدم، والفحص النسائي.</p>
+        </div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-icon">💓</div>
+        <div>
+          <h4>جهاز تخطيط نبض الجنين (CTG)</h4>
+          <p>للاطمئنان الكامل على نبض الجنين وحركته وانقباضات الرحم.</p>
+        </div>
+      </div>
+      <div class="equip-item">
+        <div class="equip-icon">🧪</div>
+        <div>
+          <h4>جهاز تحضير البلازما (PRP) والمحاليل</h4>
+          <p>خدمات طبية متكاملة داخل العيادة بأعلى معايير التعقيم.</p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a class="social-btn" target="_blank" href="https://www.facebook.com/">📘 فيسبوك</a>
+        <a class="social-btn" target="_blank" href="https://www.instagram.com/">📸 إنستجرام</a>
+        <a class="social-btn" target="_blank" href="https://www.tiktok.com/">🎵 تيك توك</a>
+      </div>
+    </section>
+
+    <!-- Pregnancy Calculator -->
+    <section class="card">
+      <div class="card-title"><span>🤰 حاسبة الحمل وموعد الولادة</span></div>
+      <label for="lmpDate" style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:6px;">تاريخ أول يوم في آخر دورة شهرية:</label>
+      <input type="date" id="lmpDate" class="form-control" style="margin-bottom:10px;" />
+      <button type="button" class="btn btn-primary" onclick="calculatePregnancy()">احسبي الآن</button>
+      <div id="calcResult" class="calc-result"></div>
+    </section>
+
+    <div class="grid-2">
+      <a href="tel:01271093111" class="btn btn-primary">📞 اتصال للحجز</a>
+      <a href="tel:01284385099" class="btn btn-danger">⚠️ طوارئ 01284385099</a>
+    </div>
+
+    <div class="footer">عيادات د. محمود مجاهد — جميع الحقوق محفوظة © 2027</div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="admin-modal">
+    <div class="admin-content">
+      <div class="card-title">
+        <span>🔐 لوحة تحكم المساعدة</span>
+        <button type="button" class="btn btn-outline" onclick="closeAdminModal()">إغلاق</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <select id="adminBranch" class="form-control" onchange="loadAdminBookings()">
+          <option value="الخصوص">فرع الخصوص</option>
+          <option value="العبور">فرع العبور</option>
+        </select>
+        <input type="date" id="adminDate" class="form-control" onchange="loadAdminBookings()" />
+      </div>
+      <div id="adminList"><div class="news-status">جاري تحميل حجوزات اليوم...</div></div>
+    </div>
+  </div>
+
+  <script>
+    const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTVyre4Uc8CDkwf23UFq1dCJHFrxPUeO8ARs4c8Ht6nnGhFWn0fpkBC1OirYxnmbQeYiK5l2vBYJtmX/pub?output=csv";
+    const BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxn7Ii_gkE_k5JokWoarshGkQK_E45sM4waieLPylLnwBcRb6TiEil4ofjdh5Z4s9xR/exec";
+    const ADMIN_PASS = "1234"; // يمكنك تغيير كلمة السر من هنا
+
+    const MAP_LINKS = {
+      "الخصوص": "https://maps.app.goo.gl/HuhrC48AkqKgUhD66?g_st=ac",
+      "العبور": "https://maps.app.goo.gl/obEJuvuPdTaLcyMW8?g_st=ac"
+    };
+
+    let allNewsItems = [];
+    let selectedBranch = "الخصوص";
+    let selectedService = "كشف";
+    let selectedTime = "";
+
+    const dateInput = document.getElementById('bookDate');
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+    document.getElementById('adminDate').value = todayStr;
+
+    function selectBranch(branch) {
+      selectedBranch = branch;
+      document.getElementById('btnKhosous').classList.toggle('active', branch === 'الخصوص');
+      document.getElementById('btnObour').classList.toggle('active', branch === 'العبور');
+      onBranchOrDateChange();
+    }
+
+    function selectService(service, btn) {
+      selectedService = service;
+      document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function generateSlots(branch) {
+      const slots = [];
+      let startHour = branch === 'العبور' ? 18 : 13;
+      let endHour = branch === 'العبور' ? 22 : 17;
+      for (let h = startHour; h < endHour; h++) {
+        for (let m = 0; m < 60; m += 10) {
+          const hour12 = h > 12 ? h - 12 : h;
+          const minStr = m < 10 ? '0' + m : m;
+          slots.push(`${hour12}:${minStr} م`);
+        }
+      }
+      return slots;
+    }
+
+    async function onBranchOrDateChange() {
+      const branch = selectedBranch;
+      const dateVal = document.getElementById('bookDate').value;
+      const noteBox = document.getElementById('khosousNote');
+      const grid = document.getElementById('slotsGrid');
+      const status = document.getElementById('slotsStatus');
+
+      selectedTime = "";
+      grid.innerHTML = "";
+      noteBox.style.display = branch === 'الخصوص' ? 'block' : 'none';
+      if (!dateVal) return;
+
+      const dayOfWeek = new Date(dateVal + "T00:00:00").getDay();
+      if (branch === 'العبور' && dayOfWeek === 5) {
+        status.innerHTML = '<span style="color:var(--danger);font-weight:700;">فرع العبور إجازة يوم الجمعة. اختاري يوماً آخر.</span>';
+        return;
+      }
+      if (branch === 'الخصوص' && ![6, 1, 3].includes(dayOfWeek)) {
+        status.innerHTML = '<span style="color:var(--danger);font-weight:700;">فرع الخصوص يعمل السبت والاثنين والأربعاء فقط. اختاري يوماً مناسباً.</span>';
+        return;
+      }
+
+      status.textContent = "جاري التحقق من المواعيد المتاحة...";
+      let booked = [];
+      try {
+        const res = await fetch(`${BOOKING_SCRIPT_URL}?action=getBooked&branch=${encodeURIComponent(branch)}&date=${encodeURIComponent(dateVal)}`);
+        const data = await res.json();
+        booked = data.booked || [];
+      } catch (e) { booked = []; }
+
+      const slots = generateSlots(branch);
+      status.textContent = "اضغطي على الوقت المناسب لك:";
+      grid.innerHTML = slots.map(t => {
+        const isBooked = booked.includes(t);
+        return `<button type="button" class="slot-btn ${isBooked ? 'booked' : ''}" ${isBooked ? 'disabled' : `onclick="selectSlot('${t}', this)"`}>${t}</button>`;
+      }).join('');
+    }
+
+    function selectSlot(time, btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedTime = time;
+    }
+
+    function buildGoogleCalendarUrl(title, dateStr, details, location) {
+      const d = dateStr.replace(/-/g, '');
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${d}/${d}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+    }
+
+    async function submitBooking() {
+      const branch = selectedBranch;
+      const date = document.getElementById('bookDate').value;
+      const rawName = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const resultBox = document.getElementById('bookingResult');
+      const btn = document.getElementById('submitBookingBtn');
+
+      if (!date || !selectedTime || !rawName || !phone) {
+        alert("من فضلك اختاري التاريخ والوقت واكتبي الاسم ورقم الموبايل.");
+        return;
+      }
+
+      const nameWithService = `${rawName} (${selectedService})`;
+      btn.disabled = true;
+      btn.textContent = "جاري تأكيد الحجز...";
+
+      try {
+        const res = await fetch(BOOKING_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: "book", name: nameWithService, phone, branch, date, time: selectedTime })
         });
-      }
-    }
-    return ContentService.createTextOutput(JSON.stringify({ items: items }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
+        const data = await res.json();
 
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  try {
-    lock.waitLock(10000);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      success: false,
-      message: "النظام مشغول حالياً، يرجى المحاولة بعد ثوانٍ."
-    })).setMimeType(ContentService.MimeType.JSON);
-  }
-
-  try {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Bookings");
-    const body = JSON.parse(e.postData.contents);
-    const data = sheet.getDataRange().getDisplayValues();
-
-    // إلغاء الحجز برقم الموبايل
-    if (body.action === "cancel") {
-      const targetPhone = String(body.phone).replace(/[^0-9]/g, '');
-      for (let i = data.length - 1; i >= 1; i--) {
-        const rowPhone = String(data[i][5]).replace(/[^0-9]/g, '');
-        if (rowPhone === targetPhone) {
-          sheet.deleteRow(i + 1);
-          return ContentService.createTextOutput(JSON.stringify({
-            success: true,
-            message: "تم إلغاء حجزك بنجاح وإتاحة الموعد لمريضة أخرى."
-          })).setMimeType(ContentService.MimeType.JSON);
+        resultBox.style.display = 'block';
+        if (data.success) {
+          const waMsg = encodeURIComponent(`تم حجزي بنجاح عبر التطبيق:\nرقم الدور: ${data.queueNumber}\nالخدمة: ${selectedService}\nالاسم: ${rawName}\nالفرع: ${data.branch}\nاليوم: ${data.date}\nالوقت: ${data.time}`);
+          const calUrl = buildGoogleCalendarUrl(
+            `موعد عيادة د. محمود مجاهد (دور ${data.queueNumber})`,
+            data.date,
+            `الخدمة: ${selectedService} - الساعة: ${data.time} - فرع ${data.branch}`,
+            data.branch === 'الخصوص' ? 'الخصوص أمام هايبر ماركت آل بحر' : 'العبور مول دار مصر الترفيهي'
+          );
+          resultBox.innerHTML = `
+            <div style="font-weight:800;color:var(--primary-dark);font-size:15px;">✅ تم تأكيد حجزك بنجاح</div>
+            <div style="font-size:12.5px;margin-top:4px;">رقم الدور الخاص بك:</div>
+            <div class="queue-num">${data.queueNumber}</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px;">${selectedService} | فرع ${data.branch}<br>${data.date} | الساعة ${data.time}</div>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/201271093111?text=${waMsg}">📲 حفظ/إرسال التذكرة على واتساب</a>
+            <a class="btn btn-calendar" target="_blank" href="${calUrl}">📅 إضافة الموعد لتقويم الموبايل</a>
+            <a class="btn btn-maps" target="_blank" href="${MAP_LINKS[data.branch]}">🗺️ الاتجاهات إلى فرع ${data.branch}</a>
+          `;
+          onBranchOrDateChange();
+        } else {
+          resultBox.innerHTML = `<div style="color:var(--danger);font-weight:700;">${data.message}</div>`;
+          onBranchOrDateChange();
         }
+      } catch (err) {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `<div style="color:var(--danger);font-weight:700;">حدث خطأ في الاتصال، حاولي مرة أخرى.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ تأكيد الحجز وإصدار رقم الدور";
       }
-      return ContentService.createTextOutput(JSON.stringify({
-        success: false,
-        message: "لم يتم العثور على حجز مسجل بهذا الرقم."
-      })).setMimeType(ContentService.MimeType.JSON);
     }
 
-    // حجز جديد
-    const { name, phone, branch, date, time } = body;
-    let countForDayAndBranch = 0;
+    async function cancelBooking() {
+      const phone = document.getElementById('cancelPhone').value.trim();
+      const box = document.getElementById('cancelResult');
+      if (!phone) { box.innerHTML = '<span style="color:var(--danger);">اكتبي رقم الموبايل أولاً.</span>'; return; }
+      box.textContent = "جاري البحث وإلغاء الحجز...";
+      try {
+        const res = await fetch(BOOKING_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: "cancel", phone })
+        });
+        const data = await res.json();
+        box.innerHTML = data.success
+          ? `<span style="color:var(--primary-dark);">✅ ${data.message}</span>`
+          : `<span style="color:var(--danger);">${data.message}</span>`;
+        if (data.success) onBranchOrDateChange();
+      } catch (e) {
+        box.innerHTML = '<span style="color:var(--danger);">تعذر الاتصال، حاولي مرة أخرى.</span>';
+      }
+    }
 
-    for (let i = 1; i < data.length; i++) {
-      const rowBranch = String(data[i][2]).trim();
-      const rowDate = String(data[i][3]).trim();
-      const rowTime = String(data[i][4]).trim();
+    function openAdminModal() {
+      const pass = prompt("أدخلي كلمة سر المساعدة:");
+      if (pass === ADMIN_PASS) {
+        document.getElementById('adminModal').style.display = 'flex';
+        loadAdminBookings();
+      }
+    }
 
-      if (rowBranch === branch && rowDate === date) {
-        if (rowTime === time) {
-          return ContentService.createTextOutput(JSON.stringify({
-            success: false,
-            message: "عذراً، هذا الميعاد تم حجزه للتو. يرجى اختيار ميعاد آخر."
-          })).setMimeType(ContentService.MimeType.JSON);
+    function closeAdminModal() {
+      document.getElementById('adminModal').style.display = 'none';
+    }
+
+    async function loadAdminBookings() {
+      const branch = document.getElementById('adminBranch').value;
+      const date = document.getElementById('adminDate').value;
+      const list = document.getElementById('adminList');
+      list.innerHTML = '<div class="news-status">جاري تحميل الحجوزات...</div>';
+      try {
+        const res = await fetch(`${BOOKING_SCRIPT_URL}?action=getDayList&branch=${encodeURIComponent(branch)}&date=${encodeURIComponent(date)}`);
+        const data = await res.json();
+        const items = data.items || [];
+        if (!items.length) {
+          list.innerHTML = '<div class="news-status">لا توجد حجوزات مسجلة لهذا اليوم.</div>';
+          return;
         }
-        if (rowTime !== "") countForDayAndBranch++;
+        list.innerHTML = items.map(item => {
+          const cleanPhone = String(item.phone).replace(/[^0-9]/g, '').replace(/^0/, '20');
+          const msg = encodeURIComponent(`السلام عليكم أستاذة ${item.name}، نذكركِ بأن دوركِ رقم (${item.queue}) في عيادة د. محمود مجاهد فرع ${branch} يوم ${date} الساعة ${item.time} قد اقترب.`);
+          return `
+            <div class="admin-row">
+              <div class="admin-row-info">
+                <strong>دور ${item.queue}</strong> — ${item.name}<br>
+                <span>🕒 ${item.time} | 📱 ${item.phone}</span>
+              </div>
+              <a class="btn btn-whatsapp" style="width:auto; padding:6px 10px; font-size:12px;" target="_blank" href="https://wa.me/${cleanPhone}?text=${msg}">واتساب</a>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        list.innerHTML = '<div class="news-status">تعذر تحميل القائمة. تأكدي من تحديث كود Apps Script.</div>';
       }
     }
 
-    const queueNumber = countForDayAndBranch + 1;
-    const timestamp = new Date();
-    const cleanPhone = String(phone).replace(/[^0-9]/g, '').replace(/^0/, '20');
-    const waMsg = `السلام عليكم أستاذة ${name}، نذكركِ بأن دوركِ رقم (${queueNumber}) في عيادة د. محمود مجاهد فرع ${branch} يوم ${date} الساعة ${time} قد اقترب.`;
-    const waFormula = `=HYPERLINK("https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}", "📲 ابعتي واتساب")`;
+    function parseCSV(text) {
+      const rows = []; let row = []; let cell = ''; let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (c === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (c === '"') { inQuotes = !inQuotes; }
+        else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (c === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(col => col !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += c; }
+      }
+      if (cell !== '' || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(col => col !== '')) rows.push(row);
+      }
+      return rows;
+    }
 
-    sheet.appendRow([queueNumber, name, branch, "'" + date, time, "'" + phone, timestamp, waFormula]);
+    async function loadNews() {
+      const container = document.getElementById('newsContainer');
+      container.innerHTML = '<div class="news-status">جاري تحديث الأخبار...</div>';
+      try {
+        const res = await fetch(NEWS_CSV_URL + '&t=' + Date.now());
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length <= 1) {
+          container.innerHTML = '<div class="news-status">لا توجد أخبار حالياً.</div>';
+          return;
+        }
+        allNewsItems = rows.slice(1).reverse().map(cols => ({
+          title: cols[0] || '',
+          category: cols[1] || 'تنبيه',
+          date: cols[2] || '',
+          body: cols[3] || ''
+        }));
+        renderNews(allNewsItems);
+      } catch (e) {
+        container.innerHTML = '<div class="news-status">تعذر تحميل الأخبار حالياً.</div>';
+      }
+    }
 
-    return ContentService.createTextOutput(JSON.stringify({
-      success: true,
-      queueNumber: queueNumber,
-      branch: branch,
-      date: date,
-      time: time
-    })).setMimeType(ContentService.MimeType.JSON);
+    function renderNews(items) {
+      const container = document.getElementById('newsContainer');
+      if (!items.length) {
+        container.innerHTML = '<div class="news-status">لا توجد عناصر في هذا التصنيف.</div>';
+        return;
+      }
+      container.innerHTML = items.map(item => `
+        <article class="news-item">
+          <div class="news-meta">
+            <span class="news-badge">${item.category}</span>
+            <span class="news-date">${item.date}</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.body}</p>
+        </article>
+      `).join('');
+    }
 
-  } finally {
-    lock.releaseLock();
-  }
-}
+    function filterNews(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (cat === 'all') renderNews(allNewsItems);
+      else renderNews(allNewsItems.filter(i => i.category.includes(cat)));
+    }
+
+    function calculatePregnancy() {
+      const input = document.getElementById('lmpDate').value;
+      const resBox = document.getElementById('calcResult');
+      if (!input) { resBox.style.display = 'block'; resBox.innerHTML = 'اختاري تاريخ أول يوم في آخر دورة.'; return; }
+      const lmp = new Date(input);
+      const diffDays = Math.floor((new Date() - lmp) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0 || diffDays > 300) { resBox.style.display = 'block'; resBox.innerHTML = 'يرجى التأكد من التاريخ.'; return; }
+      const edd = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <div>عمر الحمل تقريباً: <strong>${Math.floor(diffDays / 7)} أسبوع و ${diffDays % 7} أيام</strong></div>
+        <div style="margin-top:4px;">موعد الولادة المتوقع: <strong>${edd.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</strong></div>
+      `;
+    }
+
+    onBranchOrDateChange();
+    loadNews();
+  </script>
+</body>
+</html>

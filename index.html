@@ -322,12 +322,15 @@
       <div id="bookingResult" class="booking-result"></div>
     </section>
 
-    <!-- Cancel / My Booking -->
+    <!-- Cancel / My Booking (WhatsApp Request) -->
     <section class="card">
-      <div class="card-title"><span>❌ إلغاء أو مراجعة حجز</span></div>
+      <div class="card-title"><span>❌ طلب إلغاء أو تعديل حجز</span></div>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        لضمان سرية وحماية حجزك، يتم الإلغاء أو التعديل عبر رسالة واتساب مباشرة للمساعدة:
+      </div>
       <div style="display:flex; gap:8px;">
-        <input type="tel" id="cancelPhone" class="form-control" placeholder="اكتبي رقم الموبايل الذي حجزتِ به" />
-        <button type="button" class="btn btn-danger" style="width:auto; white-space:nowrap;" onclick="cancelBooking()">إلغاء</button>
+        <input type="tel" id="cancelPhone" class="form-control" placeholder="اكتبي رقم الموبايل المسجل به الحجز" />
+        <button type="button" class="btn btn-whatsapp" style="width:auto; white-space:nowrap;" onclick="cancelBooking()">💬 طلب إلغاء</button>
       </div>
       <div id="cancelResult" style="margin-top:8px; font-size:12.5px; font-weight:700;"></div>
     </section>
@@ -481,6 +484,7 @@
     const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTVyre4Uc8CDkwf23UFq1dCJHFrxPUeO8ARs4c8Ht6nnGhFWn0fpkBC1OirYxnmbQeYiK5l2vBYJtmX/pub?output=csv";
     const BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKK3W93cUkPMfhAVddYm8mji140WZN-wzln-A0hkORBmUNKR8QD9_jfiG0XnQcCXEk/exec";
     const ADMIN_PASS = "292316";
+    const CLINIC_WHATSAPP = "201271093111";
 
     const MAP_LINKS = {
       "الخصوص": "https://maps.app.goo.gl/HuhrC48AkqKgUhD66?g_st=ac",
@@ -652,7 +656,7 @@
             <div style="font-size:12.5px;margin-top:4px;">رقم الدور الخاص بك:</div>
             <div class="queue-num">${data.queueNumber}</div>
             <div style="font-size:13px;font-weight:700;margin-bottom:10px;">${selectedService} | فرع ${data.branch}<br>${data.date} | الساعة ${data.time}</div>
-            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/201271093111?text=${waMsg}">📲 حفظ/إرسال التذكرة على واتساب</a>
+            <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/${CLINIC_WHATSAPP}?text=${waMsg}">📲 حفظ/إرسال التذكرة على واتساب</a>
             <a class="btn btn-calendar" target="_blank" href="${calUrl}">📅 إضافة الموعد لتقويم الموبايل</a>
             <a class="btn btn-maps" target="_blank" href="${MAP_LINKS[data.branch]}">🗺️ الاتجاهات إلى فرع ${data.branch}</a>
           `;
@@ -670,24 +674,17 @@
       }
     }
 
-    async function cancelBooking() {
+    function cancelBooking() {
       const phone = document.getElementById('cancelPhone').value.trim();
       const box = document.getElementById('cancelResult');
-      if (!phone) { box.innerHTML = '<span style="color:var(--danger);">اكتبي رقم الموبايل أولاً.</span>'; return; }
-      box.textContent = "جاري البحث وإلغاء الحجز...";
-      try {
-        const res = await fetch(BOOKING_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: "cancel", phone })
-        });
-        const data = await res.json();
-        box.innerHTML = data.success
-          ? `<span style="color:var(--primary-dark);">✅ ${data.message}</span>`
-          : `<span style="color:var(--danger);">${data.message}</span>`;
-        if (data.success) onBranchOrDateChange();
-      } catch (e) {
-        box.innerHTML = '<span style="color:var(--danger);">تعذر الاتصال، حاولي مرة أخرى.</span>';
+      if (!phone) {
+        box.innerHTML = '<span style="color:var(--danger);">من فضلك اكتبي رقم الموبايل المسجل به الحجز أولاً.</span>';
+        return;
       }
+      const msg = `السلام عليكم، أرغب في إلغاء حجزي في عيادة د. محمود مجاهد (فرع ${selectedBranch}).\nرقم الموبايل المسجل: ${phone}`;
+      const waUrl = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      box.innerHTML = '<span style="color:var(--primary-dark);">✅ جاري تحويلك إلى واتساب العيادة لإرسال طلب الإلغاء...</span>';
+      window.open(waUrl, '_blank');
     }
 
     function openAdminModal() {

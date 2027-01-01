@@ -348,6 +348,11 @@
     <!-- Queue Inquiry -->
     <section class="card">
       <div class="card-title"><span>🟢 متابعة الدور الحالي</span></div>
+      <div id="liveQueueBox" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px; text-align:center; margin-bottom:12px;">
+        <div style="font-size:13px; color:#166534; font-weight:bold;">الدور الحالي بالعيادة الآن</div>
+        <div id="currentQueueDisplay" style="font-size:24px; font-weight:900; color:#0f766e; margin:6px 0;">جاري التحميل...</div>
+        <button type="button" onclick="loadLiveQueue()" style="background:#0f766e; color:white; border:none; border-radius:8px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">🔄 تحديث الرقم</button>
+      </div>
       <div class="queue-box">
         <p>لمعرفة رقم الكشف الحالي بالعيادة وتقليل وقت الانتظار، تواصلي معنا عبر واتساب:</p>
         <a class="btn btn-whatsapp" target="_blank" href="https://wa.me/201271093111?text=السلام%20عليكم،%20عاوزة%20أستفسر%20عن%20رقم%20الدور%20الحالي%20في%20العيادة">
@@ -429,12 +434,23 @@
         <button type="button" class="btn btn-outline" onclick="closeAdminModal()">إغلاق</button>
       </div>
       <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <select id="adminBranch" class="form-control" onchange="loadAdminBookings()">
+        <select id="adminBranch" class="form-control" onchange="loadAdminBookings(); syncAdminQueueDisplay();">
           <option value="الخصوص">فرع الخصوص</option>
           <option value="العبور">فرع العبور</option>
         </select>
         <input type="date" id="adminDate" class="form-control" onchange="loadAdminBookings()" />
       </div>
+
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin:12px 0; text-align:center;">
+        <div style="font-weight:bold; font-size:14px; margin-bottom:8px;">📢 تحديث رقم الدور الحالي</div>
+        <div style="display:flex; justify-content:center; align-items:center; gap:12px;">
+          <button type="button" onclick="changeQueue(-1)" style="width:40px; height:40px; border-radius:50%; border:none; background:#fee2e2; color:#b91c1c; font-size:20px; font-weight:bold; cursor:pointer;">-</button>
+          <span id="adminQueueNum" style="font-size:24px; font-weight:bold; min-width:40px;">0</span>
+          <button type="button" onclick="changeQueue(1)" style="width:40px; height:40px; border-radius:50%; border:none; background:#dcfce7; color:#15803d; font-size:20px; font-weight:bold; cursor:pointer;">+</button>
+        </div>
+        <div id="queueStatusMsg" style="font-size:12px; margin-top:6px; color:#64748b;"></div>
+      </div>
+
       <div id="adminList"><div class="news-status">جاري تحميل حجوزات اليوم...</div></div>
 
       <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);" />
@@ -470,6 +486,7 @@
     let selectedBranch = "الخصوص";
     let selectedService = "كشف";
     let selectedTime = "";
+    let currentQueueData = { "الخصوص": 0, "العبور": 0 };
 
     const dateInput = document.getElementById('bookDate');
     const todayStr = new Date().toISOString().split('T')[0];
@@ -634,6 +651,7 @@
       if (pass === ADMIN_PASS) {
         document.getElementById('adminModal').style.display = 'flex';
         loadAdminBookings();
+        loadLiveQueue();
       }
     }
 
@@ -700,6 +718,50 @@
         }).join('');
       } catch (e) {
         list.innerHTML = '<div class="news-status">تعذر تحميل القائمة. تأكدي من تحديث كود Apps Script.</div>';
+      }
+    }
+
+    function syncAdminQueueDisplay() {
+      const branchSelect = document.getElementById('adminBranch');
+      const selectedB = branchSelect ? branchSelect.value : "الخصوص";
+      const adminNum = document.getElementById('adminQueueNum');
+      if (adminNum) adminNum.innerText = currentQueueData[selectedB] ?? 0;
+    }
+
+    async function loadLiveQueue() {
+      const display = document.getElementById('currentQueueDisplay');
+      try {
+        const res = await fetch(`${BOOKING_SCRIPT_URL}?action=getQueue&t=${Date.now()}`);
+        const data = await res.json();
+        currentQueueData = data;
+        if (display) {
+          display.innerHTML = `الخصوص: ${data["الخصوص"] ?? 0} | العبور: ${data["العبور"] ?? 0}`;
+        }
+        syncAdminQueueDisplay();
+      } catch (e) {
+        if (display) display.innerText = "اضغط للتحديث";
+      }
+    }
+
+    async function changeQueue(delta) {
+      const branchSelect = document.getElementById('adminBranch');
+      const branch = branchSelect ? branchSelect.value : "الخصوص";
+      const newNum = Math.max(0, (parseInt(currentQueueData[branch]) || 0) + delta);
+      const statusMsg = document.getElementById('queueStatusMsg');
+
+      document.getElementById('adminQueueNum').innerText = newNum;
+      currentQueueData[branch] = newNum;
+      if (statusMsg) statusMsg.innerText = "جاري الحفظ...";
+
+      try {
+        await fetch(BOOKING_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "updateQueue", branch: branch, number: newNum })
+        });
+        if (statusMsg) statusMsg.innerText = "✅ تم تحديث الدور";
+        loadLiveQueue();
+      } catch (e) {
+        if (statusMsg) statusMsg.innerText = "❌ خطأ في الاتصال";
       }
     }
 
@@ -789,6 +851,7 @@
 
     onBranchOrDateChange();
     loadNews();
+    loadLiveQueue();
   </script>
   <script>
     if ('serviceWorker' in navigator) {
